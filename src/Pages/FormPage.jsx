@@ -13,10 +13,10 @@ function FormPage() {
     return stored ? JSON.parse(stored) : [];
   });
   const onSubmit = (data) => {
-    setisSubmitted(true);
     const updatedStudents = [...students, data];
     setStudents(updatedStudents);
     localStorage.setItem("students", JSON.stringify(updatedStudents));
+    setisSubmitted(true);
     reset();
   };
 
