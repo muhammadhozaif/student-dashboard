@@ -1,5 +1,6 @@
 import React from "react";
 import { useForm } from "react-hook-form";
+
 function App() {
   const {
     register,
@@ -7,33 +8,116 @@ function App() {
     reset,
     formState: { errors },
   } = useForm();
+
+  const onSubmit = (data) => console.log(data);
+
   return (
-    <div>
-      <form action="" method="">
-        <label htmlFor="username">UserName:</label>
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4 sm:px-6 lg:px-8">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="bg-white shadow-md rounded-lg px-6 sm:px-8 py-8 w-full max-w-sm sm:max-w-md md:max-w-lg"
+      >
+        {/* Form Heading */}
+        <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
+          Enter Student Details
+        </h2>
+
+        {/* Username Field */}
+        <label
+          htmlFor="username"
+          className="block text-gray-700 font-semibold mb-1"
+        >
+          UserName:
+        </label>
         <input
-          {...register("username")}
+          {...register("username", {
+            minLength: {
+              value: 3,
+              message: "Minimum length of username is 3",
+            },
+            required: "Username is required",
+          })}
           type="text"
-          name="username"
           id="username"
+          className="w-full border border-gray-300 rounded-md px-3 py-2 mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
-        <label htmlFor="registrationNumber">Registration Number:</label>
+        {errors.username && (
+          <div className="text-red-500 text-sm mb-4">
+            {errors.username.message}
+          </div>
+        )}
+
+        {/* Registration Number Field */}
+        <label
+          htmlFor="registrationNumber"
+          className="block text-gray-700 font-semibold mb-1"
+        >
+          Registration Number:
+        </label>
         <input
-          {...register("registrationNumber")}
+          {...register("registrationNumber", {
+            required: "Registration number is required",
+          })}
           type="number"
-          name=""
           id="registrationNumber"
+          className="w-full border border-gray-300 rounded-md px-3 py-2 mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
-        <label htmlFor="email">Email Address:</label>
-        <input {...register("email")} type="email" name="email" id="email" />
-        <label htmlFor="department">Department</label>
+        {errors.registrationNumber && (
+          <div className="text-red-500 text-sm mb-4">
+            {errors.registrationNumber.message}
+          </div>
+        )}
+
+        {/* Email Field */}
+        <label
+          htmlFor="email"
+          className="block text-gray-700 font-semibold mb-1"
+        >
+          Email Address:
+        </label>
         <input
-          {...register("department")}
-          type="text"
-          name="department"
-          id="department"
+          {...register("email", {
+            required: "Email is required",
+            pattern: {
+              value: /^\S+@\S+$/i,
+              message: "Entered value does not match email format",
+            },
+          })}
+          type="email"
+          id="email"
+          className="w-full border border-gray-300 rounded-md px-3 py-2 mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
-        <input type="Submit" />
+        {errors.email && (
+          <div className="text-red-500 text-sm mb-4">
+            {errors.email.message}
+          </div>
+        )}
+
+        {/* Department Field */}
+        <label
+          htmlFor="department"
+          className="block text-gray-700 font-semibold mb-1"
+        >
+          Department:
+        </label>
+        <input
+          {...register("department", { required: "Department is required" })}
+          type="text"
+          id="department"
+          className="w-full border border-gray-300 rounded-md px-3 py-2 mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        {errors.department && (
+          <div className="text-red-500 text-sm mb-4">
+            {errors.department.message}
+          </div>
+        )}
+
+        {/* Submit Button */}
+        <input
+          type="submit"
+          value="Submit"
+          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 mt-4 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
       </form>
     </div>
   );
