@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-function Form() {
+function FormPage() {
   const [isSubmitted, setisSubmitted] = useState(false);
   const {
     register,
@@ -134,4 +134,4 @@ function Form() {
   );
 }
 
-export default Form;
+export default FormPage;

@@ -1,13 +1,17 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Form from "../pages/Form";
-import Students from "../pages/Students";
-import Navbar from "./components/Navbar";
+import FormPage from "./Pages/FormPage";
+import StudentsPage from "./Pages/StudentsPage";
+import Navbar from "./Components/Navbar";
 function App() {
   return (
     <div>
-      <Link to="/">Home </Link>
-      <Link to="/students">Students</Link>
+      <Navbar></Navbar>
+
+      <Routes>
+        <Route path="/" element={<FormPage />}></Route>
+        <Route path="/students" element={<StudentsPage />}></Route>
+      </Routes>
     </div>
   );
 }
