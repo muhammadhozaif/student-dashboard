@@ -1,15 +1,19 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-
 function App() {
+  const [isSubmitted, setisSubmitted] = useState(false);
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm();
 
-  const onSubmit = (data) => console.log(data);
+  const onSubmit = (data) => {
+    setisSubmitted(true);
+    console.log(data);
+    reset();
+  };
 
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4 sm:px-6 lg:px-8">
@@ -21,6 +25,12 @@ function App() {
         <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
           Enter Student Details
         </h2>
+        {/* ✅ Success Message */}
+        {isSubmitted && (
+          <div className="mb-4 text-green-600 font-medium text-center">
+            User data submitted successfully!
+          </div>
+        )}
 
         {/* Username Field */}
         <label
@@ -114,6 +124,7 @@ function App() {
 
         {/* Submit Button */}
         <input
+          disabled={isSubmitting}
           type="submit"
           value="Submit"
           className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 mt-4 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
