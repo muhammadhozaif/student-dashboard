@@ -8,10 +8,15 @@ function FormPage() {
     reset,
     formState: { errors, isSubmitting },
   } = useForm();
-
+  const [students, setStudents] = useState(() => {
+    const stored = localStorage.getItem("students");
+    return stored ? JSON.parse(stored) : [];
+  });
   const onSubmit = (data) => {
     setisSubmitted(true);
-    console.log(data);
+    const updatedStudents = [...students, data];
+    setStudents(updatedStudents);
+    localStorage.setItem("students", JSON.stringify(updatedStudents));
     reset();
   };
 
