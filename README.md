@@ -29,7 +29,7 @@ A React application for registering student details with form validation and vie
 ## Project Structure
 
 ```text
-StudentDashboard/
+student-dashboard/
 ├── src/
 │   ├── Components/
 │   │   └── Navbar.jsx         # Navigation bar
@@ -49,8 +49,8 @@ StudentDashboard/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/muhammadhozaif/StudentDashboard.git
-   cd StudentDashboard
+   git clone https://github.com/muhammadhozaif/student-dashboard.git
+   cd student-dashboard
    ```
 
 2. **Install dependencies**
